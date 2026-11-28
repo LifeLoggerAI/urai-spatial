@@ -19,7 +19,7 @@ test('standalone review Route Handler is fail-closed for BOTH preview flags', ()
 test('global Genesis layout never mounts the Covenant preview or edits other realms', () => {
   assert.doesNotMatch(app, /LivingCovenantReviewPanel|livingCovenantReviewEnabled|livingCovenantReviewCopy/)
   assert.match(app, /<WorldRuntimeBoundary>/)
-  assert.doesNotMatch(route, /<WorldRuntimeBoundary>|PassiveSignalRuntime|AdamPresenceRuntime|WorldStateProvider|firebase/i)
+  assert.doesNotMatch(route, /<WorldRuntimeBoundary>|PassiveSignalRuntime|AdamPresenceRuntime|WorldStateProvider|from ['\"]firebase|httpsCallable|onSnapshot/i)
 })
 
 test('draft copy is pinned, English-only, and never publication-admitted', () => {
