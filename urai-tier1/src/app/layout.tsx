@@ -61,13 +61,10 @@ import PassiveSignalRuntime from '@/spatial/signals/PassiveSignalRuntime'
 import SensorySafeRuntime from '@/spatial/accessibility/SensorySafeRuntime'
 import LocaleRuntime from './LocaleRuntime'
 import AdamPresenceRuntime from '@/spatial/adam/AdamPresenceRuntime'
-import LivingCovenantReviewPanel from './LivingCovenantReviewPanel'
 
 const configuredBuildSha = process.env.NEXT_PUBLIC_URAI_BUILD_SHA ?? process.env.GITHUB_SHA ?? ''
 const deployedSha = /^[0-9a-f]{40}$/.test(configuredBuildSha) ? configuredBuildSha : 'unverified'
 const previewMode = process.env.NEXT_PUBLIC_URAI_PREVIEW_MODE === 'true'
-// Editorial review only: requires isolated preview mode and an explicit opt-in.
-const livingCovenantReviewEnabled = previewMode && process.env.NEXT_PUBLIC_URAI_LIVING_COVENANT_REVIEW_ENABLED === 'true'
 const previewChannel = process.env.NEXT_PUBLIC_URAI_PREVIEW_CHANNEL?.trim() || 'isolated-preview'
 const embeddedIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307111c'/%3E%3Cpath d='M6 44c9-8 43-8 52 0v14H6z' fill='%23152f28'/%3E%3Ccircle cx='32' cy='27' r='14' fill='%238ce7ee'/%3E%3Ccircle cx='32' cy='27' r='19' fill='none' stroke='%238ce7ee' stroke-opacity='.22' stroke-width='2'/%3E%3C/svg%3E"
 
@@ -137,7 +134,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WorldRuntimeBoundary>
           <SensorySafeRuntime />
           <LocaleRuntime />
-          {livingCovenantReviewEnabled ? <LivingCovenantReviewPanel /> : null}
           <PassiveSignalRuntime />
           <UraiAAAARoutePolish />
           <UraiFinalAssetSpineBridge />
