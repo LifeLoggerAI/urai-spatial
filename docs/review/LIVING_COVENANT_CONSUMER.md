@@ -2,36 +2,42 @@
 
 **2026-11-28 · REVIEW ONLY · NO-GO · NOT DEPLOYED**
 
-## Authority and purpose
-- Canonical English editorial source: `LifeLoggerAI/urai-content/src/editorial/livingCovenant.ts` version `2026-11-28-review-1`.
-- Human-directed founder copy and work order: `LifeLoggerAI/urai-labs-llc#494`.
-- Institution-wide operational hold: `LifeLoggerAI/urai-labs-llc#493`.
-- Consumer runtime owner: `LifeLoggerAI/urai-spatial/urai-tier1`; **do not deploy legacy `LifeLoggerAI/UrAi`**.
-- The proposed panel is an optional **values explainer**, not a consent grant, security enforcement point, telemetry source, religious instruction, clinical promise, or model/worker system prompt.
-- **Copy reconciliation:** `urai-tier1/src/app/livingCovenantReviewCopy.json` is a local mirror of canonical Content `src/editorial/livingCovenant.ts` pinned to exact commit `06e4e010577cbde277fbf3dd63d68cf8774babc5`. The JSX now renders this JSON instead of maintaining separate text literals. Regenerate/compare on every Content edit; this is not yet an automatically enforced cross-repo release gate.
+## Authorities and evidence scope
 
-## Implementation
-`src/app/LivingCovenantReviewPanel.tsx` is mounted in the existing root layout **only** when both `NEXT_PUBLIC_URAI_PREVIEW_MODE=true` and `NEXT_PUBLIC_URAI_LIVING_COVENANT_REVIEW_ENABLED=true` are set at build time. Default and production paths render nothing. These flags are NOT permission to deploy or an authorization security gate.
+- Canonical English copy: `LifeLoggerAI/urai-content/src/editorial/livingCovenant.ts` version `2026-11-28-review-1`, Content PR [#130](https://github.com/LifeLoggerAI/urai-content/pull/130) at `06e4e010577cbde277fbf3dd63d68cf8774babc5`.
+- Human-directed narrative/governance: `LifeLoggerAI/urai-labs-llc#494`; institutional hold `#493`.
+- Canonical consumer runtime is `urai-spatial/urai-tier1`. Legacy `LifeLoggerAI/UrAi` is not a release target.
+- `urai-tier1/src/app/livingCovenantReviewCopy.json` is a **local, committed** mirror of the canonical Content English copy, pinned to its exact source commit. No runtime fetch or data sharing.
+- This narrative is not a consent grant, access-control system, model prompt, spiritual requirement, medical or clinical promise, or AI personhood assertion.
 
-- Native `details/summary` disclosure, collapsed by default. No autoplay, focus hijack, flashing, storage, tracking or network requests.
-- Added local Escape handling for the optional disclosure while preserving ordinary realm navigation when the panel is not focused. The control is a small client component; it still requires no user data, provider access, audio/video or storage.
-- Local WCAG contrast arithmetic for the static panel gives 17.35:1 body text (#f5f9ff on #0b1523) and 14.39:1 link text (#a7f0fa on #0b1523). This does **not** replace rendered visual/a11y verification.
-- Keyboard focusable, minimum 48px summary and action targets, text equivalent, visible focus via the already imported `accessibility.css`, legible contrast, mobile safe-area offsets, independently scrollable height.
-- Nonreligious copy, no AI personhood or spiritual salvation claims; no mental-health diagnoses or claims of certain outcomes.
-- Existing `LocaleRuntime` admits only reviewed English; no invented translations. Review screen-reader behavior in RTL preferences to ensure English fallback direction remains correct.
-- Does not alter `SensorySafeRuntime`, Passport permissions, data write paths, Shadow, Replay, existing spatial navigation/scene registry or the autonomous/agent layers.
-- The global review preview keeps realm content untouched. This is a lightweight cross-realm slot, not confirmed across all specific routes until browser proofs exist.
+## Collision repair: no global overlay
 
-## Testing and required review
-- [x] Connected-source comparison: 16/16 exact text, structure, version and review gating checks passed against pinned Content commit (source-only, not runtime).
-- [ ] Runtime preview with flag pair ON: preview-only disclosure displayed on /, /home, /life-map, /shadow, /mirror, /council, /passport and Replay where accessible.
-- [ ] Both flags OFF / only one ON: zero panel HTML and no additional private data reads or network.
-- [ ] Keyboard Tab / Shift-Tab / Enter / Space, keyboard Escape through existing app, screen-reader label structure, focus visibility.
-- [ ] 320px mobile, tall desktop, OS zoom 200%, reduced motion, sensory safe, high contrast, captions/muted mode.
-- [ ] Interactive controls do not overlap critical navigation/consent/exit controls in any realm. Reposition or remove panel if collisions exist.
-- [ ] Independent accessibility and privacy reviewers sign exact SHA; separate founder editorial approval.
-- [ ] Keep all worker/research operations, deployments, credentials, production writes and private-memory writes OFF throughout review.
+The original review-only `LivingCovenantReviewPanel` floated across all worlds. A separate *synthetic* Chromium fixture found its expanded state overlapped a mocked Return Home control at 320px and 390px. This is a valid design warning but is **not** proof of a defect in the real Genesis routes.
 
-**CI finding:** GitHub workflows fail with empty job steps and logs returning 404; independent attribution of every failure remains unresolved. Known organization-level GitHub Actions billing/admission issue #4889576 is a plausible contributing blocker. Rerunning the unchanged workflows would not prove a fix. A protected CI recovery and exact-head rebuild are still required.
+**Resolution:** remove that floating component and its global layout insertion. The review message now lives on a dedicated, optional page at `/review/living-covenant`, so no additional UI can cover the live world's navigation, consent, return or exit controls. The dedicated page is intentionally not added to production navigation, search indexes, or automatically shown during onboarding. A later public integration requires per-realm placement evidence and independent approval.
 
-**Status:** Source-review checks 16/16 PASS; full automated build, hosted browser/devices, accessibility acceptance, provider and independent reviews remain UNVERIFIED. Source branch only; no production admission.
+The page itself fails closed with `notFound()` unless **both** `NEXT_PUBLIC_URAI_PREVIEW_MODE=true` and `NEXT_PUBLIC_URAI_LIVING_COVENANT_REVIEW_ENABLED=true`. Robots are `noindex,nofollow`. Flags enable only editorial review, never a privileged action or deployment authorization.
+
+- Plain English semantic `main`, `article`, `h1`, `nav` and links.
+- Scrollable page with safe-area offsets, readable large text, 48px minimum link targets, visible focus from existing `accessibility.css`.
+- Existing `LocaleRuntime` supports only reviewed English for this copy. Locale is explicitly `en` on review content; no unreviewed translations are presented as complete.
+- No autoplay, media effects, browser persistence, account access, private-memory reads/writes, added provider calls, model generation, or worker activity.
+- Existing realms and their security/accessibility controls remain unchanged.
+
+## Verified and unverified
+
+- [x] Canonical Content and Spatial source mirror reconciled against pinned Content revision.
+- [x] Original synthetic fixture identified phone overlap (320px and 390px); collision was **designed out** of shared layout by removing overlay.
+- [x] Source tests updated to require dual gate, direct-route protection, page semantics, no global overlay and nonpublishing copy.
+- [ ] Actual local Node tests against the revised source; attach output and SHA.
+- [ ] Full typecheck / Next build and isolated exact-SHA preview.
+- [ ] Browser visit to **real** preview /review/living-covenant, including both flags ON/OFF and direct URL denial.
+- [ ] Desktop/tablet/mobile; 320px width, 200% zoom, focus order, screen reader, text-only, reduced-motion, sensory-safe, privacy/nav controls.
+- [ ] Confirm legacy routes remain unaffected and all private-memory access stays blocked using provider-side evidence.
+- [ ] Qualified **independent humans** review editorial, accessibility, privacy/security, and exact SHA before approval. Do not self-approve.
+
+## Runner blocker and authority
+
+GitHub Actions failed before useful job steps and logs (404) in prior runs. GitHub support #4889576 (billing/2FA runner-admission) remains open; the provider has not confirmed recovery. Do not call those checks passes, bypass protected gates, rerun unsafe deploy workflows, or infer that all failures are source defects.
+
+**Release state:** HOLD / NO-GO. No merge, deploy, production publication, autonomous worker restart, credential creation, provider mutation, or private-memory write is authorized.
