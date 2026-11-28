@@ -35,7 +35,7 @@ test('visible text is rendered from a single local copy rather than separate JSX
 })
 
 test('panel stays non-autoplay, non-persistent and keyboard accessible', () => {
-  assert.match(panel, /<details>/)
+  assert.match(panel, /<details\b/)
   assert.match(panel, /<summary/)
   assert.match(panel, /minHeight: '48px'/)
   assert.match(panel, /aria-label="Your choices"/)
