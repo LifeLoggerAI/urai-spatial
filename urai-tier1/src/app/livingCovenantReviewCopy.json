@@ -1,0 +1,32 @@
+{
+  "id": "one-urai-genesis-living-covenant",
+  "version": "2026-11-28-review-1",
+  "locale": "en",
+  "reviewState": "draft",
+  "published": false,
+  "title": "Our promise to you",
+  "heading": "A light in the darkness",
+  "summary": "Your life matters. Your memories belong to you. Your choices remain yours.",
+  "paragraphs": [
+    "In every world, you can pause, question, choose, and leave.",
+    "UrAi is here to help you reflect, not to decide who you are or claim certainty where none exists.",
+    "If something goes wrong, we will seek the truth, protect people, and work to repair what we can."
+  ],
+  "actions": [
+    {
+      "id": "privacy",
+      "label": "Privacy and choices",
+      "href": "/passport"
+    },
+    {
+      "id": "return",
+      "label": "Return home",
+      "href": "/"
+    }
+  ],
+  "source": {
+    "repository": "LifeLoggerAI/urai-content",
+    "path": "src/editorial/livingCovenant.ts",
+    "commit": "06e4e010577cbde277fbf3dd63d68cf8774babc5"
+  }
+}
