@@ -39,6 +39,8 @@ test('panel stays non-autoplay, non-persistent and keyboard accessible', () => {
   assert.match(panel, /<summary/)
   assert.match(panel, /minHeight: '48px'/)
   assert.match(panel, /aria-label="Your choices"/)
+  assert.match(panel, /if \(event\.key === 'Escape'\)/)
+  assert.match(panel, /event\.currentTarget\.open = false/)
   assert.match(panel, /href={action\.href}/)
   assert.doesNotMatch(panel, /localStorage|sessionStorage|fetch\(|\.setItem\(|firebase|\buseEffect\b|autoplay|AudioContext/)
 })
