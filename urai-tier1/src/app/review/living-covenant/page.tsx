@@ -23,6 +23,7 @@ export default function LivingCovenantReviewPage() {
       data-testid="urai-living-covenant-review-page"
       data-review-only="true"
       lang="en"
+      dir="ltr"
       style={{
         position: 'fixed',
         inset: 0,
