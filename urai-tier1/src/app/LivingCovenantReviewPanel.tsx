@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import reviewCopy from './livingCovenantReviewCopy.json'
 
@@ -33,7 +35,14 @@ export default function LivingCovenantReviewPanel() {
         boxShadow: '0 4px 18px rgba(0,0,0,.65)',
       }}
     >
-      <details>
+      <details
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.currentTarget.open = false
+            event.stopPropagation()
+          }
+        }}
+      >
         <summary
           style={{
             minHeight: '48px',
