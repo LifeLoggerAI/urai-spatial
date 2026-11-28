@@ -14,6 +14,8 @@
 `src/app/LivingCovenantReviewPanel.tsx` is mounted in the existing root layout **only** when both `NEXT_PUBLIC_URAI_PREVIEW_MODE=true` and `NEXT_PUBLIC_URAI_LIVING_COVENANT_REVIEW_ENABLED=true` are set at build time. Default and production paths render nothing. These flags are NOT permission to deploy or an authorization security gate.
 
 - Native `details/summary` disclosure, collapsed by default. No autoplay, focus hijack, flashing, storage, tracking or network requests.
+- Added local Escape handling for the optional disclosure while preserving ordinary realm navigation when the panel is not focused. The control is a small client component; it still requires no user data, provider access, audio/video or storage.
+- Local WCAG contrast arithmetic for the static panel gives 17.35:1 body text (#f5f9ff on #0b1523) and 14.39:1 link text (#a7f0fa on #0b1523). This does **not** replace rendered visual/a11y verification.
 - Keyboard focusable, minimum 48px summary and action targets, text equivalent, visible focus via the already imported `accessibility.css`, legible contrast, mobile safe-area offsets, independently scrollable height.
 - Nonreligious copy, no AI personhood or spiritual salvation claims; no mental-health diagnoses or claims of certain outcomes.
 - Existing `LocaleRuntime` admits only reviewed English; no invented translations. Review screen-reader behavior in RTL preferences to ensure English fallback direction remains correct.
