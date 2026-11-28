@@ -44,6 +44,7 @@ test('accessible page renders only from pinned copy with 48px links and text', (
   assert.match(page, /minHeight: '48px'/)
   assert.match(page, /overflowY: 'auto'/)
   assert.match(page, /lang="en"/)
+  assert.match(page, /dir="ltr"/)
 })
 
 test('page has no user data, autoplay, provider requests, or storage usage', () => {
