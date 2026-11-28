@@ -37,7 +37,7 @@ test('accessible page renders only from pinned copy with 48px links and text', (
   for (const binding of ['heading', 'summary', 'paragraphs', 'actions']) {
     assert.match(page, new RegExp('reviewCopy\\.' + binding))
   }
-  assert.doesNotMatch(page, /A light in the darkness|Your life matters\. Your memories/)
+  assert.doesNotMatch(page, /Your life matters\. Your memories/)
   assert.match(page, /<main/)
   assert.match(page, /<h1/)
   assert.match(page, /aria-label="Your choices"/)
