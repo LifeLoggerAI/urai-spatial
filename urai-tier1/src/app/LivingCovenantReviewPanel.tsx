@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import reviewCopy from './livingCovenantReviewCopy.json'
 
 /**
  * Preview-only, non-persistent editorial surface. This is NOT an authorization
@@ -8,7 +9,7 @@ import Link from 'next/link'
  * LifeLoggerAI/urai-content/src/editorial/livingCovenant.ts
  * Upstream canonical issue: LifeLoggerAI/urai-labs-llc#494.
  */
-export const LIVING_COVENANT_REVIEW_COPY_VERSION = '2026-11-28-review-1'
+export const LIVING_COVENANT_REVIEW_COPY_VERSION = reviewCopy.version
 
 export default function LivingCovenantReviewPanel() {
   return (
@@ -43,27 +44,22 @@ export default function LivingCovenantReviewPanel() {
             listStylePosition: 'inside',
           }}
         >
-          Our promise to you
+          {reviewCopy.title}
         </summary>
         <div style={{ padding: '0 16px 16px', fontSize: '15px', lineHeight: 1.65 }}>
-          <h2 style={{ marginTop: 0, fontSize: '20px', lineHeight: 1.3 }}>A light in the darkness</h2>
-          <p><strong>Your life matters. Your memories belong to you. Your choices remain yours.</strong></p>
-          <p>In every world, you can pause, question, choose, and leave.</p>
-          <p>UrAi is here to help you reflect, not to decide who you are or claim certainty where none exists.</p>
-          <p>If something goes wrong, we will seek the truth, protect people, and work to repair what we can.</p>
+          <h2 style={{ marginTop: 0, fontSize: '20px', lineHeight: 1.3 }}>{reviewCopy.heading}</h2>
+          <p><strong>{reviewCopy.summary}</strong></p>
+          {reviewCopy.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <nav aria-label="Your choices" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <Link
-              href="/passport"
-              style={{ display: 'inline-flex', minHeight: '48px', alignItems: 'center', color: '#a7f0fa', textDecoration: 'underline' }}
-            >
-              Privacy and choices
-            </Link>
-            <Link
-              href="/"
-              style={{ display: 'inline-flex', minHeight: '48px', alignItems: 'center', color: '#a7f0fa', textDecoration: 'underline' }}
-            >
-              Return home
-            </Link>
+            {reviewCopy.actions.map((action) => (
+              <Link
+                key={action.id}
+                href={action.href}
+                style={{ display: 'inline-flex', minHeight: '48px', alignItems: 'center', color: '#a7f0fa', textDecoration: 'underline' }}
+              >
+                {action.label}
+              </Link>
+            ))}
           </nav>
           <p style={{ fontSize: '12px' }}>Editorial review preview only. No audio, account access, or personal-memory data is used by this panel.</p>
         </div>
