@@ -1,12 +1,8 @@
 name: URAI Custom Domain Route Smoke
 
+# PAUSED 2026-11-29: automatic triggers removed; manual dispatch retained for the human steward.
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["URAI Canonical Production Release Verification"]
-    types: [completed]
-  schedule:
-    - cron: "17 9 * * *"
 
 permissions:
   contents: read
