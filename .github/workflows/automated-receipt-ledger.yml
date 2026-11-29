@@ -1,12 +1,7 @@
 name: URAI Automated Receipt Ledger
 
+# PAUSED 2026-11-29: automatic triggers removed; manual dispatch retained for the human steward.
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
-  schedule:
-    - cron: '17 9 * * *'
   workflow_dispatch:
 
 permissions:
